@@ -8,6 +8,7 @@ Daily Data Structures & Algorithms practice in **Java**, organized **pattern-wis
 dsa-prep/
 ├── two-pointers/
 │   ├── 3sum.java
+│   ├── sortColors.java
 │   └── TwoSumII.java
 ├── .gitignore
 └── README.md
@@ -19,6 +20,7 @@ dsa-prep/
 |---|---------|---------|----------|------|-------|
 | 1 | Two Sum II - Input Array Is Sorted (LeetCode 167) | Two Pointers | [TwoSumII.java](two-pointers/TwoSumII.java) | O(n) | O(1) |
 | 2 | 3Sum (LeetCode 15) | Two Pointers | [3sum.java](two-pointers/3sum.java) | O(n²) | O(1)* |
+| 3 | Sort Colors (LeetCode 75) | Two Pointers | [sortColors.java](two-pointers/sortColors.java) | O(n) | O(1) |
 
 *Excluding the output list and sorting stack space.
 
@@ -43,3 +45,16 @@ dsa-prep/
   - **Avoid duplicates:** Skip repeated `nums[i]` values (`nums[i] == nums[i - 1]`), and after recording a valid triplet, skip duplicate `nums[l]` and `nums[r]` values before moving both pointers inward.
   - If `sum > 0`, decrement `r`; if `sum < 0`, increment `l`.
 - **Complexity:** `O(n²)` time (`O(n log n)` sort + `O(n)` two-pointer scan per `i`), `O(1)` extra space excluding the output list and sorting stack.
+
+#### 3. Sort Colors (`sortColors.java`)
+- **Problem:** Given an array `nums` containing only `0`, `1`, and `2`, sort it in-place in a single pass without using a library sort.
+- **Approach (Dutch National Flag):** Maintain three pointers—`low`, `mid`, and `high`—that partition the array into four regions:
+  - `[0 .. low - 1]` → all `0`s
+  - `[low .. mid - 1]` → all `1`s
+  - `[mid .. high]` → unknown elements
+  - `[high + 1 .. n - 1]` → all `2`s
+- **Rules while `mid <= high`:**
+  - `nums[mid] == 0`: swap with `low`, increment both `low` and `mid`.
+  - `nums[mid] == 1`: already in place, increment `mid`.
+  - `nums[mid] == 2`: swap with `high`, decrement `high` (**do not** increment `mid` because the swapped-in value still needs to be checked).
+- **Complexity:** `O(n)` time (single pass), `O(1)` extra space.
