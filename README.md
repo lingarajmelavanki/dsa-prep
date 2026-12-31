@@ -8,6 +8,7 @@ Daily Data Structures & Algorithms practice in **Java**, organized **pattern-wis
 dsa-prep/
 ├── two-pointers/
 │   ├── 3sum.java
+│   ├── moveZeros.java
 │   ├── sortColors.java
 │   └── TwoSumII.java
 ├── .gitignore
@@ -21,6 +22,7 @@ dsa-prep/
 | 1 | Two Sum II - Input Array Is Sorted (LeetCode 167) | Two Pointers | [TwoSumII.java](two-pointers/TwoSumII.java) | O(n) | O(1) |
 | 2 | 3Sum (LeetCode 15) | Two Pointers | [3sum.java](two-pointers/3sum.java) | O(n²) | O(1)* |
 | 3 | Sort Colors (LeetCode 75) | Two Pointers | [sortColors.java](two-pointers/sortColors.java) | O(n) | O(1) |
+| 4 | Move Zeroes (LeetCode 283) | Two Pointers | [moveZeros.java](two-pointers/moveZeros.java) | O(n) | O(1) |
 
 *Excluding the output list and sorting stack space.
 
@@ -57,4 +59,11 @@ dsa-prep/
   - `nums[mid] == 0`: swap with `low`, increment both `low` and `mid`.
   - `nums[mid] == 1`: already in place, increment `mid`.
   - `nums[mid] == 2`: swap with `high`, decrement `high` (**do not** increment `mid` because the swapped-in value still needs to be checked).
+- **Complexity:** `O(n)` time (single pass), `O(1)` extra space.
+
+#### 4. Move Zeroes (`moveZeros.java`)
+- **Problem:** Given an integer array `nums`, move all `0`s to the end in-place while maintaining the relative order of the non-zero elements.
+- **Approach (Slow / Fast Two Pointers):** Keep a `slow` pointer marking the next position for a non-zero element, and scan with `fast` from `0` to `nums.length - 1`.
+  - Whenever `nums[fast] != 0`, swap `nums[slow]` and `nums[fast]`, then increment `slow`.
+- **Why it works:** Every element before `slow` is guaranteed to be non-zero in its original order, and every element between `slow` and `fast - 1` is `0`.
 - **Complexity:** `O(n)` time (single pass), `O(1)` extra space.
