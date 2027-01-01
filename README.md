@@ -11,6 +11,7 @@ dsa-prep/
 │   ├── cwmw.java
 │   ├── moveZeros.java
 │   ├── sortColors.java
+│   ├── trappingrainwater.java
 │   └── TwoSumII.java
 ├── .gitignore
 └── README.md
@@ -25,6 +26,7 @@ dsa-prep/
 | 3 | Sort Colors (LeetCode 75) | Two Pointers | [sortColors.java](two-pointers/sortColors.java) | O(n) | O(1) |
 | 4 | Move Zeroes (LeetCode 283) | Two Pointers | [moveZeros.java](two-pointers/moveZeros.java) | O(n) | O(1) |
 | 5 | Container With Most Water (LeetCode 11) | Two Pointers | [cwmw.java](two-pointers/cwmw.java) | O(n) | O(1) |
+| 6 | Trapping Rain Water (LeetCode 42) | Two Pointers / Prefix-Suffix Max | [trappingrainwater.java](two-pointers/trappingrainwater.java) | O(n) | O(n) |
 
 *Excluding the output list and sorting stack space.
 
@@ -77,3 +79,12 @@ dsa-prep/
   - Move the pointer at the **shorter** line inward (`left++` if `height[left] <= height[right]`, else `right--`).
 - **Why it works:** As the pointers move inward, width strictly decreases. Moving the taller line cannot increase the limiting height, so only moving the shorter line can potentially find a taller boundary and larger area.
 - **Complexity:** `O(n)` time (single pass), `O(1)` extra space.
+
+#### 6. Trapping Rain Water (`trappingrainwater.java`)
+- **Problem:** Given an elevation map `height` where each bar has width `1`, compute how much rainwater can be trapped after raining.
+- **Approach (Prefix / Suffix Max Arrays):**
+  - Build `leftMax[i]` = tallest bar from index `0` to `i`.
+  - Build `rightMax[i]` = tallest bar from index `i` to `n - 1`.
+  - At each index `i`, water level is `Math.min(leftMax[i], rightMax[i])`, and trapped water above bar `i` is `waterLevel - height[i]`.
+- **Why it works:** Water trapped above any bar is bounded by the shorter of the tallest walls to its left and right.
+- **Complexity:** `O(n)` time (three linear passes), `O(n)` extra space for `leftMax` and `rightMax`. *(Can also be done in `O(1)` space with an opposite-end two-pointer variant.)*
