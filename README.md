@@ -8,6 +8,7 @@ Daily Data Structures & Algorithms practice in **Java**, organized **pattern-wis
 dsa-prep/
 ├── two-pointers/
 │   ├── 3sum.java
+│   ├── cwmw.java
 │   ├── moveZeros.java
 │   ├── sortColors.java
 │   └── TwoSumII.java
@@ -23,6 +24,7 @@ dsa-prep/
 | 2 | 3Sum (LeetCode 15) | Two Pointers | [3sum.java](two-pointers/3sum.java) | O(n²) | O(1)* |
 | 3 | Sort Colors (LeetCode 75) | Two Pointers | [sortColors.java](two-pointers/sortColors.java) | O(n) | O(1) |
 | 4 | Move Zeroes (LeetCode 283) | Two Pointers | [moveZeros.java](two-pointers/moveZeros.java) | O(n) | O(1) |
+| 5 | Container With Most Water (LeetCode 11) | Two Pointers | [cwmw.java](two-pointers/cwmw.java) | O(n) | O(1) |
 
 *Excluding the output list and sorting stack space.
 
@@ -66,4 +68,12 @@ dsa-prep/
 - **Approach (Slow / Fast Two Pointers):** Keep a `slow` pointer marking the next position for a non-zero element, and scan with `fast` from `0` to `nums.length - 1`.
   - Whenever `nums[fast] != 0`, swap `nums[slow]` and `nums[fast]`, then increment `slow`.
 - **Why it works:** Every element before `slow` is guaranteed to be non-zero in its original order, and every element between `slow` and `fast - 1` is `0`.
+- **Complexity:** `O(n)` time (single pass), `O(1)` extra space.
+
+#### 5. Container With Most Water (`cwmw.java`)
+- **Problem:** Given an array `height` of vertical lines, find two lines that together with the x-axis form a container holding the maximum amount of water.
+- **Approach (Opposite-End Two Pointers):** Start with `left = 0` and `right = height.length - 1`.
+  - Compute `area = Math.min(height[left], height[right]) * (right - left)` and update `maxArea`.
+  - Move the pointer at the **shorter** line inward (`left++` if `height[left] <= height[right]`, else `right--`).
+- **Why it works:** As the pointers move inward, width strictly decreases. Moving the taller line cannot increase the limiting height, so only moving the shorter line can potentially find a taller boundary and larger area.
 - **Complexity:** `O(n)` time (single pass), `O(1)` extra space.
